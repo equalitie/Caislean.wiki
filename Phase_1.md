@@ -1,0 +1,21 @@
+# General system security
+* Lockdown of various insecure components
+* Disk encryption
+
+   LUKS encrypted root if feasible - automation should be best-effort, not complete for this aspect. 
+* Firewall/ACLs
+* automatic updates or apt mail notifications
+* SSHD lockdown - cipher and key exchange list audit
+* Logging + local mail setup
+* chkrootkit/lynis/tiger auditing 
+  
+  As is seen fit by the implementer - no one route is recommended. 
+* Not an exhaustive list, suggestions welcome! 
+
+# VPN access
+* IPSec/PPTP, OpenVPN, or both
+* Focus must be on accessibility for non-technical users. 
+
+# Internet access
+* Simple iptables masquerade rules for internet access via VPN network
+* Local dnsmasq daemon with logging of queries
