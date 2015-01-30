@@ -1,5 +1,7 @@
 Welcome to the sec_comms wiki!
 
+The overall goal of this project is to create a system of Ansible recipes that can be used to automatedly deploy services to enable largely unattended installation of a secure set of tools for group communication within an organisation.  
+
 Development of components in the system is to be broken down into 5 phases: 
 
 * [Phase 1](Phase_1)
