@@ -13,7 +13,8 @@
 * Not an exhaustive list, suggestions welcome! 
 
 # VPN access
-* IPSec/PPTP, OpenVPN, or both
+* IPSec/PPTP if feasible to automate
+* OpenVPN at a minimum
 * Focus must be on accessibility for non-technical users. 
 
 # Internet access
