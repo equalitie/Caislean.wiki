@@ -14,6 +14,7 @@
 * Firewall/ACLs
     * use ``ufw`` or simply push iptables rules through Ansible recipes?
     * do we prefer whitelist or blacklist approach?
+* IDS with Snort or Suricata, using Emerging threats [rules](http://emergingthreats.net/open-source/etopen-ruleset/)
 * automatic updates or apt mail notifications: what about ``apticron``?
 * SSHD lockdown - cipher and key exchange list audit
 * Logging + local mail setup
