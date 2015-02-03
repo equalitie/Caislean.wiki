@@ -4,7 +4,9 @@
 
    LUKS encrypted root if feasible - automation should be best-effort, not complete for this aspect. 
 * Firewall/ACLs
-* automatic updates or apt mail notifications
+    * use ``ufw`` or simply push iptables rules through Ansible recipes?
+    * do we prefer whitelist or blacklist approach?
+* automatic updates or apt mail notifications: what about ``apticron``?
 * SSHD lockdown - cipher and key exchange list audit
 * Logging + local mail setup
 * chkrootkit/lynis/tiger auditing 
