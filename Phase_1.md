@@ -31,3 +31,7 @@
 # Internet access
 * Simple iptables masquerade rules for internet access via VPN network
 * Local dnsmasq daemon with logging of queries
+
+# Documentation
+
+See [documentation page](Phase_1_documentation) destinated to end-user (the system administrator).
