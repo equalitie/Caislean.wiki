@@ -12,6 +12,8 @@
 
   Input of LUKS password at boot-time can be done by building an initramfs with built-in SSH server.
 
+  Some [options suggestions](https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption#Encryption_options_for_LUKS_mode) for LUKS.
+
 * Firewall/ACLs
     * use ``ufw`` or simply push iptables rules through Ansible recipes?
     * do we prefer whitelist or blacklist approach?
