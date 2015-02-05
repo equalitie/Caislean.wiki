@@ -8,6 +8,8 @@
 
   LUKS encrypted root if feasible - automation should be best-effort, not complete for this aspect. Feasiblity at install time is possible if the hoster provides relevant features such as KVM/IP remote access to overlook the Debian installation process and enter LUKS password when required.
 
+  Custom InitramFS probably needed, with Dropbear support. [RescueInitramfs](https://wiki.debian.org/RescueInitramfs) seems convenient.
+
   Encryption of non-root mountpoints is easier.
 
   Input of LUKS password at boot-time can be done by building an initramfs with built-in SSH server.
