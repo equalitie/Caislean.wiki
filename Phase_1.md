@@ -1,6 +1,7 @@
 # General system security
 * Lockdown of various insecure components
     * packages installed by default that should be deleted?
+       * ``exim4``?
     * services/daemons to be stopped or reconfigured?
        * disable remote SSH root login (use ``su`` or ``sudo``)
     * file permissions that should be fixed?
