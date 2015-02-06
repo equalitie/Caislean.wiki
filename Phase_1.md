@@ -7,7 +7,8 @@
        * disable remote SSH root login (use ``su`` or ``sudo``)
     * file permissions that should be fixed?
 * Disk encryption
-    * encrypted rootfs: one condition: ability to access Debian installation process to perform a few manual tasks OR some rescue system that allows to mount disk and chroot into the installation
+    * encrypted rootfs: one condition: ability to access Debian installation process to perform a few manual tasks OR some rescue system that allows to mount disk and chroot into the installation: which hosters provide this?
+        * [Digicube](https://www.digicube.fr/) provides SSH access to the installation process
     * requires ``dropbear``
     * relevant documentation [here](http://blog.neutrino.es/2011/unlocking-a-luks-encrypted-root-partition-remotely-via-ssh/) and [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)
 
