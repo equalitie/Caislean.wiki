@@ -18,6 +18,7 @@
 
   Some [options suggestions](https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption#Encryption_options_for_LUKS_mode) for LUKS.
 
+* Checksum of ``/boot`` partition
 * Firewall/ACLs
     * use ``ufw`` or simply push iptables rules through Ansible recipes?
     * do we prefer whitelist or blacklist approach?
