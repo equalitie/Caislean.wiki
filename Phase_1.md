@@ -7,16 +7,9 @@
        * disable remote SSH root login (use ``su`` or ``sudo``)
     * file permissions that should be fixed?
 * Disk encryption
-
-  LUKS encrypted root if feasible - automation should be best-effort, not complete for this aspect. Feasiblity at install time is possible if the hoster provides relevant features such as KVM/IP remote access to overlook the Debian installation process and enter LUKS password when required.
-
-  Custom InitramFS probably needed, with Dropbear support. [RescueInitramfs](https://wiki.debian.org/RescueInitramfs) seems convenient.
-
-  Encryption of non-root mountpoints is easier.
-
-  Input of LUKS password at boot-time can be done by building an initramfs with built-in SSH server.
-
-  Some [options suggestions](https://wiki.archlinux.org/index.php/Dm-crypt/Device_encryption#Encryption_options_for_LUKS_mode) for LUKS.
+    * encrypted rootfs: one condition: ability to access Debian installation process to perform a few manual tasks OR some rescue system that allows to mount disk and chroot into the installation
+    * requires ``dropbear``
+    * relevant documentation [here](http://blog.neutrino.es/2011/unlocking-a-luks-encrypted-root-partition-remotely-via-ssh/) and [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)
 
 * Checksum of ``/boot`` partition
 * Firewall/ACLs
