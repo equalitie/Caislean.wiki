@@ -5,6 +5,7 @@ Documentation for setting up the infrastructure.
 Some data cannot be determined by the automatic installation system and consequently have to be provided during installation:
 
 - administration (root) password
+- an SSH public key
 - domain name
 - email address
 
