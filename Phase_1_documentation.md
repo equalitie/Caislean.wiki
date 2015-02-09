@@ -49,7 +49,7 @@ Note: steps tested with Debian net-install CD image.
 
 Reboot the server when the installation is complete. When the initramfs starts, it should setup its network configuration and start the dropbear SSH server.
 
-Unlock the root disk from your machine using this command: ``echo yourpassphrase|ssh root@yourserver``.
+Unlock the root disk from your machine using this command: ``echo -n yourpassphrase|ssh root@yourserver``.
 
 The system will startup as soon as the root disk has been successfully unlocked.
 
