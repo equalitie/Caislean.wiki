@@ -32,13 +32,26 @@ Make sure the following packages are installed:
 
 ### Configuration
 
-- enter root password
-- partitioning
-- full disk encryption (if possible)
+Note: steps tested with Debian net-install CD image.
+
+- enter root password and setup user account
+- partitioning: select "use entire disk and set up encrypted LVM"
+- when the installation processes asks for reboot, select "Go back"
+- select "execute a shell"
+- run ``chroot /target/``, ``mount /proc`` and ``bash``: this provides root access to the system currently being installed
+- install dropbear: ``aptitude install dropbear``
+- copy your your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
+- unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, as explained [here](http://www.eugenemdavis.com/set-static-ip-initramfs)
+- update the initramfs: ``update-initramfs -u``
+- exit the shell
 
 ### Finish installation
 
-Reboot the server when the installation is complete
+Reboot the server when the installation is complete. When the initramfs starts, it should setup its network configuration and start the dropbear SSH server.
+
+Unlock the root disk from your machine using this command: ``echo yourpassphrase|ssh root@yourserver``.
+
+The system will startup as soon as the root disk has been successfully unlocked.
 
 ## Setup local machine
 
