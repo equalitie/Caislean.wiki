@@ -41,7 +41,7 @@ See [documentation page](Phase_1_documentation) destinated to end-user (the syst
 # Timeline
 
 - disk encryption: done
-- lockdown of insecure components & automatic apt notifications: by Feb. 12th
+- lockdown of insecure components & automatic apt notifications: done
 - firewall: by Feb. 13th
 - OpenVPN, internet access (masquerade) and dnsmasq: by Feb. 17th
 - SSHD lockdown & cipherlist, ``/boot`` checksumming: by Feb. 19th
