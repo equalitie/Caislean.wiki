@@ -70,8 +70,10 @@ Probably available in your distro's repository
 
 ### Configure local Ansible installation
 
-- provide IP address of the server
+Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server.
 
-## Finish installation
+## Finish setup
 
-Push Ansible recipes to the server
+Push Ansible recipes to the server:
+
+    ansible-playbook -i ansible_hosts site.yml
