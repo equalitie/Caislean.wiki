@@ -50,9 +50,13 @@ Note: steps tested with Debian net-install CD image.
 
 Reboot the server when the installation is complete. When the initramfs starts, it should setup its network configuration and start the dropbear SSH server.
 
-Unlock the root disk from your machine using this command: ``echo -n yourpassphrase|ssh root@yourserver``.
+Unlock the root disk from your machine using this command:
 
-The system will startup as soon as the root disk has been successfully unlocked.
+    echo -n yourpassphrase|ssh -o UserKnownHostsFile=~/.ssh/known_hosts.initramfs root@yourserver
+
+The system will startup as soon as the root disk has been successfully unlocked. Once it has finished booting, it is possible to login using:
+
+    ssh username@yourserver
 
 ## Setup local machine
 
@@ -61,6 +65,8 @@ The system will startup as soon as the root disk has been successfully unlocked.
 Probably available in your distro's repository
 
 ### Clone the sec_comms repository
+
+    git clone https://github.com/equalitie/sec_comms/
 
 ### Configure local Ansible installation
 
