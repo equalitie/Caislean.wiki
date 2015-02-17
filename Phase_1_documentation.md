@@ -100,6 +100,10 @@ Now create a certification request for your VPN server and certify it with your 
 
 Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms/tls` (or whatever you chose for your local TLS management directory).
 
+Copy the newly created certificates and keys to the `sec_comms` directory:
+
+    cp /home/user/sec_comms/tls/*.pem roles/common/files/etc/openvpn/tls/
+
 # Finish setup
 
 Push Ansible recipes to the server:
