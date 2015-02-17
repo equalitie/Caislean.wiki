@@ -87,7 +87,7 @@ Copy the empty TLS certicate management directory provided with the repository i
 
 Create the root CA certificate. It will be used both by the VPN server to authenticate the connecting clients, as well as by the clients to authenticate the server.
 
-    umask 0700
+    umask 0077
     export NSCERTTYPE="sslCA,emailCA,objCA"
     openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
 
