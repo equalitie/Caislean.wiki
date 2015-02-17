@@ -94,7 +94,7 @@ Create the root CA certificate. It will be used both by the VPN server to authen
 Now create a certification request for your VPN server and certify it with your new CA:
 
     export NSCERTTYPE="server"
-    openssl req -config openssl.cnf -new -out server.csr.pem -keyout server.key.pem
+    openssl req -config openssl.cnf -new -nodes -out server.csr.pem -keyout server.key.pem
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
