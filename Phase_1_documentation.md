@@ -80,9 +80,10 @@ Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will 
 
 ### TLS certificates creation
 
-Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/`:
+Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/` and move to that directory:
 
     cp -R roles/common/files/etc/openvpn/tls /home/user/sec_comms
+    cd /home/user/sec_comms/tls/
 
 # Finish setup
 
