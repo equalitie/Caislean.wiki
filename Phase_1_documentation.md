@@ -66,6 +66,10 @@ Probably available in your distro's repository
 
     git clone https://github.com/equalitie/sec_comms/
 
+Move into the local copy of the repository:
+
+    cd sec_comms/
+
 ## Configure local Ansible installation
 
 ### Server specification
@@ -76,7 +80,9 @@ Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will 
 
 ### TLS certificates creation
 
+Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/`:
 
+    cp -R roles/common/files/etc/openvpn/tls /home/user/sec_comms
 
 # Finish setup
 
