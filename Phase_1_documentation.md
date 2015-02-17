@@ -98,8 +98,15 @@ Now create a certification request for your VPN server and certify it with your 
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
+Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms/tls` (or whatever you chose for your local TLS management directory).
+
 # Finish setup
 
 Push Ansible recipes to the server:
 
     ansible-playbook -i ansible_hosts site.yml
+
+# Authorizing VPN clients
+
+    export NSCERTTYPE="server"
+    openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
