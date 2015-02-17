@@ -1,4 +1,4 @@
-Documentation for setting up the infrastructure.
+Steps for setting up the infrastructure.
 
 # Information to provide
 
@@ -9,9 +9,7 @@ Some data cannot be determined by the automatic installation system and conseque
 - domain name
 - email address
 
-# Steps
-
-## Order a dedicated server
+# Order a dedicated server
 
 Requirements:
 
@@ -19,18 +17,18 @@ Requirements:
 - the server must have at least 2GB RAM, 500GB hard disk, 100Mbit/s bandwidth
 - remote access to the screen and keyboard with KVM/IP is necessary to setup full-disk encryption at install time
 
-## Initial Debian setup
+# Initial Debian setup
 
 Access the remote console to take control of the installation process, as specified by the hosting provider.
 
-### Required packages
+## Required packages
 
 Make sure the following packages are installed:
 
 - ``openssh-server``
 - ``python`` version 2.4 or later
 
-### Configuration
+## Configuration
 
 Note: steps tested with Debian net-install CD image.
 
@@ -46,7 +44,7 @@ Note: steps tested with Debian net-install CD image.
 - update the initramfs: ``update-initramfs -u``
 - exit the shell
 
-### Finish installation
+## Finish installation
 
 Reboot the server when the installation is complete. When the initramfs starts, it should setup its network configuration and start the dropbear SSH server.
 
@@ -58,23 +56,23 @@ The system will startup as soon as the root disk has been successfully unlocked.
 
     ssh username@yourserver
 
-## Setup local machine
+# Setup local machine
 
-### Install Ansible
+## Install Ansible
 
 Probably available in your distro's repository
 
-### Clone the sec_comms repository
+## Clone the sec_comms repository
 
     git clone https://github.com/equalitie/sec_comms/
 
-### Configure local Ansible installation
+## Configure local Ansible installation
 
 Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server as well as the username you set during the installation.
 
 Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will be used to send security notifications, packages upgrades, etc.
 
-## Finish setup
+# Finish setup
 
 Push Ansible recipes to the server:
 
