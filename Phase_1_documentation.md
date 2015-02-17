@@ -108,5 +108,5 @@ Push Ansible recipes to the server:
 
 # Authorizing VPN clients
 
-    export NSCERTTYPE="server"
+    export NSCERTTYPE="client"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
