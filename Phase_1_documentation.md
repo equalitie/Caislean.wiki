@@ -91,6 +91,10 @@ Create the root CA certificate. It will be used both by the VPN server to authen
     export NSCERTTYPE="sslCA,emailCA,objCA"
     openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
 
+Now create a certification request for your VPN server.
+
+    openssl req -config openssl.cnf -new -out server.csr.pem -keyout server.key.pem
+
 # Finish setup
 
 Push Ansible recipes to the server:
