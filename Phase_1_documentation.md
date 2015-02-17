@@ -68,9 +68,15 @@ Probably available in your distro's repository
 
 ## Configure local Ansible installation
 
+### Server specification
+
 Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server as well as the username you set during the installation.
 
 Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will be used to send security notifications, packages upgrades, etc.
+
+### TLS certificates creation
+
+
 
 # Finish setup
 
