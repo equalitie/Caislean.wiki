@@ -60,7 +60,7 @@ The system will startup as soon as the root disk has been successfully unlocked.
 
 ## Install Ansible
 
-Probably available in your distro's repository
+Probably available in your distro's repository. Make sure `openssl` is installed.
 
 ## Clone the sec_comms repository
 
@@ -84,6 +84,12 @@ Copy the empty TLS certicate management directory provided with the repository i
 
     cp -R roles/common/files/etc/openvpn/tls /home/user/sec_comms
     cd /home/user/sec_comms/tls/
+
+Create the root CA certificate. It will be used both by the VPN server to authenticate the connecting clients, as well as by the clients to authenticate the server.
+
+    umask 0700
+    export NSCERTTYPE="sslCA,emailCA,objCA"
+    openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
 
 # Finish setup
 
