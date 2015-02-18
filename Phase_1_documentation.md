@@ -90,6 +90,7 @@ Create the root CA certificate. It will be used both by the VPN server to authen
     umask 0077
     export NSCERTTYPE="" EKU=""
     openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
+    touch crl.pem
 
 Now create a certification request for your VPN server and certify it with your new CA:
 
