@@ -111,7 +111,7 @@ Push Ansible recipes to the server:
 
 ## Authorizing a new client
 
-From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issues by a client:
+From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
 
     export NSCERTTYPE="client" EKU="clientAuth"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
