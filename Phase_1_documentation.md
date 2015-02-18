@@ -38,7 +38,7 @@ Note: steps tested with Debian net-install CD image.
 - select "execute a shell"
 - run ``chroot /target/``, ``mount /proc`` and ``bash``: this provides root access to the system currently being installed
 - install dropbear: ``aptitude install dropbear``
-- copy your your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
+- copy your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
 - copy it a second time to your user's home directory: ``/home/<user>/.ssh/authorized_keys``
 - unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, as explained [here](http://www.eugenemdavis.com/set-static-ip-initramfs)
 - update the initramfs: ``update-initramfs -u``
