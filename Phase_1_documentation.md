@@ -82,27 +82,23 @@ Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will 
 
 Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/` and move to that directory:
 
-    cp -R roles/common/files/etc/openvpn/tls /home/user/sec_comms
+    cp -R tls /home/user/sec_comms
     cd /home/user/sec_comms/tls/
 
 Create the root CA certificate. It will be used both by the VPN server to authenticate the connecting clients, as well as by the clients to authenticate the server.
 
     umask 0077
-    export NSCERTTYPE="sslCA,emailCA,objCA"
+    export NSCERTTYPE="" EKU=""
     openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
 
 Now create a certification request for your VPN server and certify it with your new CA:
 
-    export NSCERTTYPE="server"
+    export NSCERTTYPE="server" EKU="serverAuth"
     openssl req -config openssl.cnf -new -nodes -out server.csr.pem -keyout server.key.pem
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
 Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms/tls` (or whatever you chose for your local TLS management directory).
-
-Copy the newly created certificates and keys to the `sec_comms` directory:
-
-    cp /home/user/sec_comms/tls/*.pem roles/common/files/etc/openvpn/tls/
 
 # Finish setup
 
@@ -110,7 +106,7 @@ Push Ansible recipes to the server:
 
     ansible-playbook -i ansible_hosts site.yml
 
-# Authorizing VPN clients
+# Authorizing new VPN clients
 
-    export NSCERTTYPE="client"
+    export NSCERTTYPE="client" EKU="clientAuth"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
