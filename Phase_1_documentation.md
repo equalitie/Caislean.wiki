@@ -106,7 +106,18 @@ Push Ansible recipes to the server:
 
     ansible-playbook -i ansible_hosts site.yml
 
-# Authorizing new VPN clients
+# Managing VPN clients
+
+## Authorizing a new client
+
+From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issues by a client:
 
     export NSCERTTYPE="client" EKU="clientAuth"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
+
+Make sure you keep a copy of the certificate produced.
+
+## Revoking access to a client
+
+- append the client's certificate to `/home/user/sec_comms/tls/crl.pem`;
+- push the ansible recipes to the server to update the CRL on the server.
