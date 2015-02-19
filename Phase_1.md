@@ -43,6 +43,6 @@ See [documentation page](Phase_1_documentation) destinated to end-user (the syst
 - disk encryption: done
 - lockdown of insecure components & automatic apt notifications: done
 - firewall: done
-- OpenVPN, internet access (masquerade) and dnsmasq: by Feb. 17th
+- OpenVPN, internet access (masquerade) and dnsmasq: done
 - SSHD lockdown & cipherlist, ``/boot`` checksumming: by Feb. 19th
 - IDS setup: by Feb. 23rd
