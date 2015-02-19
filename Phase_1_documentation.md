@@ -126,7 +126,7 @@ Hand over the file `C:\Program Files\OpenVPN\easy-rsa\keys\yourname.csr` to the 
 
 More explanations on managing keys and certificates with OpenVPN on Windows are [here](https://community.openvpn.net/openvpn/wiki/Easy_Windows_Guide#BuildingCertificatesandKeys).
 
-### Step 2: certification of the new client key with the CA certificate by the VPN administrator
+### Step 2: certification of the new client with the CA certificate by the VPN administrator
 
 From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
 
@@ -139,7 +139,7 @@ Hand over the newly signed certificate to the client (file `certified.crt.pem`),
 
 ### Step 3: Finalize OpenVPN configuration on the client machine
 
-Use the file `vpn-client/openvpn.conf.example` as a configuration template. Open the file in a text editor.
+Use the file `vpn-client/openvpn.conf.example` (from this repository) as a configuration template. Open the file in a text editor.
 
 Put the content of `ca.crt.pem` between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
 
