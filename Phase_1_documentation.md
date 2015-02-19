@@ -110,6 +110,24 @@ Push Ansible recipes to the server:
 
 ## Authorizing a new client
 
+### Step 1: key and certificate signing request creation on the client
+
+The client that wishes to access the VPN must first generate a certificate signing request (CSR), to be handed over to the VPN administrator. Generating a CSR on Windows can be done as follows:
+
+- make sure OpenVPN is installed
+- edit the file `C:\Program Files\OpenVPN\easy-rsa\vars` and make the following changes:
+    - set `KEY_SIZE` to 4096
+- open a command line prompt
+- run `cd "C:\Program Files\OpenVPN\easy-rsa"`
+- run `vars` followed by `clean-all`
+- run `pkitool --interact --csr yourname`
+
+Hand over the file `C:\Program Files\OpenVPN\easy-rsa\keys\yourname.csr` to the VPN administrator.
+
+More explanations on managing keys and certificates with OpenVPN on Windows are [here](https://community.openvpn.net/openvpn/wiki/Easy_Windows_Guide#BuildingCertificatesandKeys).
+
+### Step 2: certification of the new client key with the CA certificate by the VPN administrator
+
 From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
 
     export NSCERTTYPE="client" EKU="clientAuth"
@@ -117,7 +135,25 @@ From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the followi
 
 Make sure you keep a copy of the certificate produced.
 
-## Revoking access to a client
+Hand over the newly signed certificate to the client (file `certified.crt.pem`), as well as the root CA certificate (`ca.crt.pem`).
+
+### Step 3: Finalize OpenVPN configuration on the client machine
+
+Use the file `vpn-client/openvpn.conf.example` as a configuration template. Open the file in a text editor.
+
+Put the content of `ca.crt.pem` between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
+
+Repeat the operation with the file `yourname.key` generated at step 1 and located in `C:\Program Files\OpenVPN\easy-rsa\keys`, this time between the tags `<key>` and `</key>`.
+
+Change the value of the `remote` parameter to the address of the VPN server.
+
+Save the file to `C:\Program Files\OpenVPN\config\sec_comms.ovpn`.
+
+Finally, start OpenVPN:
+
+    Start Menu -> All Programs -> OpenVPN -> OpenVPN GUI
+
+## Revoking access from a client
 
 - append the client's certificate to `/home/user/sec_comms/tls/crl.pem`;
 - push the ansible recipes to the server to update the CRL on the server.
