@@ -82,7 +82,7 @@ Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will 
 
 Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/` and move to that directory:
 
-    cp -R tls /home/user/sec_comms
+    cp -Rn tls /home/user/sec_comms
     cd /home/user/sec_comms/tls/
 
 Create the root CA certificate. It will be used both by the VPN server to authenticate the connecting clients, as well as by the clients to authenticate the server.
@@ -90,7 +90,6 @@ Create the root CA certificate. It will be used both by the VPN server to authen
     umask 0077
     export NSCERTTYPE="" EKU=""
     openssl req -config openssl.cnf -new -x509 -out ca.crt.pem -keyout ca.key.pem
-    touch crl.pem
 
 Now create a certification request for your VPN server and certify it with your new CA:
 
