@@ -49,7 +49,8 @@ Note: steps tested with Debian net-install CD image.
     - ``<gateway_IP>`` is your hoster's Internet gateway IP address
     - ``<netmask>`` is your host's network mask using an IP format (your public IP and the gateway IP must be in the same subnet)
     - ``<server_hostname>`` is your server's hostname, as you configured during the installation process
-    - ``<network_interface>`` is the network interface name connected to the Internet, typically ``eth0``
+    - ``<network_interface>`` is the network interface name connected to the Internet, typically ``eth0`` (check this using ``ip address show up``)
+- run ``grep DRIVER= /sys/class/net/eth0/device/uevent | cut -d= -f2 >>/etc/initramfs-tools/modules`` (change ``eth0`` to your network interface name if necessary)
 - update the initramfs: ``update-initramfs -u``
 - exit the shell
 
