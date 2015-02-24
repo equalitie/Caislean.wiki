@@ -44,7 +44,7 @@ Note: steps tested with Debian net-install CD image.
 - install dropbear: ``aptitude install dropbear``
 - copy your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
 - copy it a second time to your user's home directory: ``/home/<user>/.ssh/authorized_keys`` but this time without the ``command="cat - >/lib/cryptsetup/passfifo"`` part
-- unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, by adding a line that follows this syntax: ``IP=<public_IP>::<gateway_IP>:<netmask>:<server_hostname>:<network_interface>``, where (you can find examples [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)):
+- unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, by adding a line that follows this syntax: ``IP=<public_IP>::<gateway_IP>:<netmask>:<server_hostname>:<network_interface>:off``, where (you can find examples [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)):
     - ``<public_IP>`` is the public IP address assigned to your server
     - ``<gateway_IP>`` is your hoster's Internet gateway IP address
     - ``<netmask>`` is your host's network mask using an IP format (your public IP and the gateway IP must be in the same subnet)
