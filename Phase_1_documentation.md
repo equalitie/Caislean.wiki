@@ -36,7 +36,11 @@ Note: steps tested with Debian net-install CD image.
 - partitioning: select "use entire disk and set up encrypted LVM"
 - when the installation processes asks for reboot, select "Go back"
 - select "execute a shell"
-- run ``chroot /target/``, ``mount /proc`` and ``bash``: this provides root access to the system currently being installed
+- run this sequence of commands to obtain root access to the system you are installing:
+    - ``chroot /target/``
+    - ``mount /proc``
+    - ``mout /sys``
+    - ``bash``
 - install dropbear: ``aptitude install dropbear``
 - copy your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
 - copy it a second time to your user's home directory: ``/home/<user>/.ssh/authorized_keys`` but this time without the ``command="cat - >/lib/cryptsetup/passfifo"`` part
