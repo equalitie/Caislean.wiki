@@ -87,10 +87,10 @@ Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will 
 
 ### TLS certificates creation
 
-Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms/` and move to that directory:
+Copy the empty TLS certicate management directory provided with the repository into a local directory of your choice, for instance `/home/user/sec_comms_admin/` and move to that directory:
 
-    cp -Rn tls /home/user/sec_comms
-    cd /home/user/sec_comms/tls/
+    cp -Rn tls /home/user/sec_comms_admin
+    cd /home/user/sec_comms_admin/tls/
 
 Create the root CA certificate. It will be used both by the VPN server to authenticate the connecting clients, as well as by the clients to authenticate the server.
 
@@ -109,7 +109,7 @@ Now create a certification request for your VPN server and certify it with your 
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
-Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms/tls` (or whatever you chose for your local TLS management directory).
+Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms_admin/tls` (or whatever you chose for your local TLS management directory).
 
 # Finish setup
 
@@ -149,7 +149,7 @@ The CSR is then in `client.csr.pem`.
 
 ### Step 2: certification of the new client with the CA certificate by the VPN administrator
 
-From your local TLS tree (such as `/home/user/sec_comms/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
+From your local TLS tree (such as `/home/user/sec_comms_admin/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
 
     export NSCERTTYPE="client" EKU="clientAuth"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
@@ -176,7 +176,7 @@ Finally, start OpenVPN:
 
 ## Revoking access from a client
 
-Move to your TLS management directory, such as  `/home/user/sec_comms/tls/`, and identify the client certificate that you want to revoke (you must have the `crt` file), for example `client.crt.pem`.
+Move to your TLS management directory, such as  `/home/user/sec_comms_admin/tls/`, and identify the client certificate that you want to revoke (you must have the `crt` file), for example `client.crt.pem`.
 
 Revoke the certificate:
 
