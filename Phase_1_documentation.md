@@ -151,7 +151,7 @@ The client that wishes to access the VPN must first generate a certificate signi
 - [Install](https://openvpn.net/index.php/open-source/downloads.html) OpenVPN, make sure all components are enabled at install-time
 - after installation, the system may neet to be rebooted
 - the executable ``C:\Program Files\OpenVPN\bin\openvpn-gui.exe`` may need to have explicit full administrator privileges to run
-- edit the file `C:\Program Files\OpenVPN\easy-rsa\vars` and make the following changes:
+- copy `C:\Program Files\OpenVPN\easy-rsa\vars.bat.sample` to `C:\Program Files\OpenVPN\easy-rsa\vars.bat` and make the following changes in the newly created file:
     - set `KEY_SIZE` to 4096
 - open a command line prompt
 - run `cd "C:\Program Files\OpenVPN\easy-rsa"`
