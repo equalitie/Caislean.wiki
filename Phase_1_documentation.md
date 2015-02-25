@@ -23,33 +23,56 @@ Access the remote console to take control of the installation process, as specif
 
 ## Debian Installation process
 
-Note: steps tested with Debian net-install CD image.
+During installation, make sure you choose secure passwords for user ``root`` as well as the user account.
 
-- enter root password and setup user account
-- partitioning: select "use entire disk and set up encrypted LVM"
-- enter the disk encryption key: make sure you choose a secure passphrase
-- in the "Software Selection" dialog, only check "SSH server" and "Standard system utilities"
-- when the installation processes asks for reboot, select "Go back"
-- select "execute a shell"
-- run this sequence of commands to obtain root access to the system you are installing:
-    - ``chroot /target/``
-    - ``mount /proc``
-    - ``mout /sys``
-    - ``bash``
-- install dropbear: ``aptitude install dropbear``
-- copy your SSH public key to ``/etc/initramfs-tools/root/.ssh/authorized_keys`` using the following syntax: ``command="cat - >/lib/cryptsetup/passfifo" ssh-rsa ...``
-- copy it a second time to your user's home directory: ``/home/<user>/.ssh/authorized_keys`` but this time without the ``command="cat - >/lib/cryptsetup/passfifo"`` part
-- unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, by adding a line that follows this syntax: ``IP=<public_IP>::<gateway_IP>:<netmask>:<server_hostname>:<network_interface>:off``, where (you can find examples [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)):
-    - ``<public_IP>`` is the public IP address assigned to your server
-    - ``<gateway_IP>`` is your hoster's Internet gateway IP address
-    - ``<netmask>`` is your host's network mask using an IP format (your public IP and the gateway IP must be in the same subnet)
-    - ``<server_hostname>`` is your server's hostname, as you configured during the installation process
-    - ``<network_interface>`` is the network interface name connected to the Internet, typically ``eth0`` (check this using ``ip address show up``)
-- run ``grep DRIVER= /sys/class/net/eth0/device/uevent | cut -d= -f2 >>/etc/initramfs-tools/modules`` (change ``eth0`` to your network interface name if necessary)
-- update the initramfs: ``update-initramfs -u``
-- edit ``/etc/network/interfaces`` and add this line to the configuration of your Internet network interface (again, probably ``eth0``): ``pre-up ifdown eth0``
-- exit the shell (you will have to type ``exit`` three times)
-- select "Finish the installation"
+For disk partitioning, select "_Use entire disk and set up encrypted LVM_". Make sure you use a secure passphrase.
+
+After partitioning the disk and installing basic packages, the "Software Selection" dialog will open. Only check _SSH server_ and _Standard system utilities_, leave the rest unchecked.
+
+At the end of the installation process, when it asks for reboot, choose "Go back" and select "Execute a shell". Then, run these commands to obtain root access to the system being installed:
+
+    chroot /target/
+    mount /proc
+    mount /sys
+    bash
+
+Install the ``dropbear`` package:
+
+    aptitude install dropbear
+
+Copy your SSH public key to the non-root user's authorized keys file, in ``/home/user/.ssh/authorized_keys``. Make sure this file belongs to the user, not root, with the right permissions.
+
+Copy your SSH public key a second time, to the file ``/etc/initramfs-tools/root/.ssh/authorized_keys``. Edit that file and prepend the following string at the very beginning of the file, before ``ssh-rsa``:
+
+    command="cat - >/lib/cryptsetup/passfifo" 
+
+Unless your hoster provides DHCP, setup a static IP configuration in ``/etc/initramfs-tools/initramfs.conf``, by adding a line that follows this syntax:
+
+    IP=<local_IP>::<gw_IP>:<netmask>:<hostname>:<network_interface>:off
+
+where (you can find examples [here](https://projectgus.com/2013/05/encrypted-rootfs-over-ssh-with-debian-wheezy/)):
+
+- ``<local_IP>`` is the public IP address assigned to your server
+- ``<gw_IP>`` is your hoster's Internet gateway IP address
+- ``<netmask>`` is your host's network mask using an IP format (your public IP and the gateway IP must be in the same subnet)
+- ``<hostname>`` is your server's hostname, as you configured during the installation process
+- ``<network_interface>`` is the network interface name connected to the Internet, typically ``eth0`` (check this using ``ip address show up``)
+
+Run this command to ensure the network is enabled within the initramfs (change ``eth0`` to your actual network interface name if necessary):
+
+    grep DRIVER= /sys/class/net/eth0/device/uevent | cut -d= -f2 >>/etc/initramfs-tools/modules
+
+Rebuild the initramfs:
+
+    update-initramfs -u
+
+The file ``/etc/network/interfaces`` needs a little tweeking to ensure the network is setup properly: add this line to the configuration of your Internet network interface (again, probably ``eth0``)
+
+        pre-up ifdown eth0
+
+Exit the shell, you will have to type ``exit`` three times.
+
+Select "Finish the installation".
 
 ## Finish installation
 
