@@ -21,13 +21,6 @@ Requirements:
 
 Access the remote console to take control of the installation process, as specified by the hosting provider.
 
-## Required packages
-
-Make sure the following packages are installed:
-
-- ``openssh-server``
-- ``python`` version 2.4 or later
-
 ## Debian Installation process
 
 Note: steps tested with Debian net-install CD image.
@@ -54,7 +47,9 @@ Note: steps tested with Debian net-install CD image.
     - ``<network_interface>`` is the network interface name connected to the Internet, typically ``eth0`` (check this using ``ip address show up``)
 - run ``grep DRIVER= /sys/class/net/eth0/device/uevent | cut -d= -f2 >>/etc/initramfs-tools/modules`` (change ``eth0`` to your network interface name if necessary)
 - update the initramfs: ``update-initramfs -u``
-- exit the shell
+- edit ``/etc/network/interfaces`` and add this line to the configuration of your Internet network interface (again, probably ``eth0``): ``pre-up ifdown eth0``
+- exit the shell (you will have to type ``exit`` three times)
+- select "Finish the installation"
 
 ## Finish installation
 
