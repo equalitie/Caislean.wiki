@@ -176,5 +176,16 @@ Finally, start OpenVPN:
 
 ## Revoking access from a client
 
-- append the client's certificate to `/home/user/sec_comms/tls/crl.pem`;
-- push the ansible recipes to the server to update the CRL on the server.
+Move to your TLS management directory, such as  `/home/user/sec_comms/tls/`, and identify the client certificate that you want to revoke (you must have the `crt` file), for example `client.crt.pem`.
+
+Revoke the certificate:
+
+    openssl ca -config openssl.cnf -revoke client.crt.pem
+
+Generate a new CRL:
+
+    openssl ca -config openssl.cnf -out crl.pem -gencrl
+
+Move back to the `sec_comms` repository tree and use Ansible to update the CRL:
+
+    ansible-playbook -i ansible_hosts site.yml
