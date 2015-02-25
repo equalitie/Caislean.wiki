@@ -28,12 +28,14 @@ Make sure the following packages are installed:
 - ``openssh-server``
 - ``python`` version 2.4 or later
 
-## Configuration
+## Debian Installation process
 
 Note: steps tested with Debian net-install CD image.
 
 - enter root password and setup user account
 - partitioning: select "use entire disk and set up encrypted LVM"
+- enter the disk encryption key: make sure you choose a secure passphrase
+- in the "Software Selection" dialog, only check "SSH server" and "Standard system utilities"
 - when the installation processes asks for reboot, select "Go back"
 - select "execute a shell"
 - run this sequence of commands to obtain root access to the system you are installing:
