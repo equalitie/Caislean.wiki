@@ -83,7 +83,7 @@ Move into the local copy of the repository:
 
 Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server as well as the username you set during the installation.
 
-Specifiy your email address in ``site.yml`` (variable ``admin_email``). It will be used to send security notifications, packages upgrades, etc.
+Copy ``site.yml.example`` to ``site.yml`` and edit it to specify necessary parameters: your email address in the variable ``admin_email`` and a local directory you will use to manage your TLS certification authority for access management of your VPN server, in the variable ``tls_directory``. In this documentation we will use ``/home/user/sec_comms_admin/tls`` as an example for this directory.
 
 ### TLS certificates creation
 
