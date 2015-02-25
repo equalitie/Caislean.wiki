@@ -203,6 +203,7 @@ Move to your TLS management directory, such as  `/home/user/sec_comms_admin/tls/
 
 Revoke the certificate:
 
+    export NSCERTTYPE="" EKU=""
     openssl ca -config openssl.cnf -revoke client.crt.pem
 
 Generate a new CRL:
