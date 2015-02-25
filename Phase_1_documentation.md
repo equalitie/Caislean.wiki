@@ -182,9 +182,11 @@ Hand over the newly signed certificate to the client (file `certified.crt.pem`),
 
 Use the file `vpn-client/openvpn.conf.example.win32` (from this repository) as a configuration template. Open the file in a text editor. If you run GNU/Linux, rather use the `vpn-client/openvpn.conf.example.unix` sample file.
 
-Put the content of `ca.crt.pem` between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
+Put the content of `ca.crt.pem` (provided by the administrator) between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
 
-Repeat the operation with the file `yourname.key` generated at step 1 and located in `C:\Program Files\OpenVPN\easy-rsa\keys`, this time between the tags `<key>` and `</key>`.
+Repeat the operation with the file `client.key.pem` generated at step 1 and located in `C:\Program Files\OpenVPN\easy-rsa\keys`, this time between the tags `<key>` and `</key>`.
+
+Be careful not to add or remove any new-line character during the copy-paste operations, or OpenVPN may fail in reading the certificates and key.
 
 Change the value of the `remote` parameter to the address of the VPN server.
 
