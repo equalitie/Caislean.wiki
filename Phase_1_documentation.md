@@ -180,7 +180,7 @@ Hand over the newly signed certificate to the client (file `certified.crt.pem`),
 
 ### Step 3: Finalize OpenVPN configuration on the client machine
 
-Use the file `vpn-client/openvpn.conf.example` (from this repository) as a configuration template. Open the file in a text editor.
+Use the file `vpn-client/openvpn.conf.example.win32` (from this repository) as a configuration template. Open the file in a text editor. If you run GNU/Linux, rather use the `vpn-client/openvpn.conf.example.unix` sample file.
 
 Put the content of `ca.crt.pem` between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
 
