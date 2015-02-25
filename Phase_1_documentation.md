@@ -119,7 +119,9 @@ Push Ansible recipes to the server:
 
 ### Step 1: key and certificate signing request creation on the client
 
-The client that wishes to access the VPN must first generate a certificate signing request (CSR), to be handed over to the VPN administrator. Generating a CSR on Windows can be done as follows:
+The client that wishes to access the VPN must first generate a certificate signing request (CSR), to be handed over to the VPN administrator.
+
+#### Windows clients
 
 - make sure OpenVPN is installed
 - edit the file `C:\Program Files\OpenVPN\easy-rsa\vars` and make the following changes:
@@ -132,6 +134,14 @@ The client that wishes to access the VPN must first generate a certificate signi
 Hand over the file `C:\Program Files\OpenVPN\easy-rsa\keys\yourname.csr` to the VPN administrator.
 
 More explanations on managing keys and certificates with OpenVPN on Windows are [here](https://community.openvpn.net/openvpn/wiki/Easy_Windows_Guide#BuildingCertificatesandKeys).
+
+#### GNU/Linux clients
+
+The CSR can be created this way:
+
+    openssl req -nodes -newkey rsa:4096 -keyout client.key.pem -out client.csr.pem
+
+The CSR is then in `client.csr.pem`.
 
 ### Step 2: certification of the new client with the CA certificate by the VPN administrator
 
