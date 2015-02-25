@@ -102,7 +102,7 @@ Move into the local copy of the repository:
 
 ## Configure local Ansible installation
 
-### Server specification
+### Some Ansible variables
 
 Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server as well as the username you set during the installation.
 
@@ -131,8 +131,6 @@ Now create a certification request for your VPN server and certify it with your 
     openssl req -config openssl.cnf -new -nodes -out server.csr.pem -keyout server.key.pem
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
-
-Go back to the `sec_comms` local repository. Edit `site.yml` and set the `tls_directory` variable to`/home/user/sec_comms_admin/tls` (or whatever you chose for your local TLS management directory).
 
 # Finish setup
 
