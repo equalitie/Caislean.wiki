@@ -148,19 +148,16 @@ The client that wishes to access the VPN must first generate a certificate signi
 
 #### Windows clients
 
-- [Install](https://openvpn.net/index.php/open-source/downloads.html) OpenVPN, make sure all components are enabled at install-time
-- after installation, the system may neet to be rebooted
-- the executable ``C:\Program Files\OpenVPN\bin\openvpn-gui.exe`` may need to have explicit full administrator privileges to run
-- copy `C:\Program Files\OpenVPN\easy-rsa\vars.bat.sample` to `C:\Program Files\OpenVPN\easy-rsa\vars.bat` and make the following changes in the newly created file:
-    - set `KEY_SIZE` to 4096
-- open a command line prompt
-- run `cd "C:\Program Files\OpenVPN\easy-rsa"`
-- run `vars` followed by `clean-all`
-- run `pkitool --interact --csr yourname`
+[Install](https://openvpn.net/index.php/open-source/downloads.html) OpenVPN, make sure all components are enabled at install-time. After installation, the system may neet to be rebooted. In addition, the executable ``C:\Program Files\OpenVPN\bin\openvpn-gui.exe`` may need to have explicit full administrator privileges to run properly.
 
-Hand over the file `C:\Program Files\OpenVPN\easy-rsa\keys\yourname.csr` to the VPN administrator.
+Run a command prompt with administrator privileges. From the search field in the Start menu, type: ``cmd`` and hit ``CTRL`` + ``SHIFT`` + ``ENTER``.
 
-More explanations on managing keys and certificates with OpenVPN on Windows are [here](https://community.openvpn.net/openvpn/wiki/Easy_Windows_Guide#BuildingCertificatesandKeys).
+Move to the OpenVPN TLS directory and create a key and CSR:
+
+    cd "C:\Program Files\OpenVPN\easy-rsa"
+    openssl req -nodes -newkey rsa:4096 -keyout client.key.pem -out client.csr.pem
+
+Hand over the file `C:\Program Files\OpenVPN\easy-rsa\client.csr.pem` to the VPN administrator.
 
 #### GNU/Linux clients
 
