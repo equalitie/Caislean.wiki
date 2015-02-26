@@ -102,7 +102,7 @@ Move into the local copy of the repository:
 
 ## Configure local Ansible installation
 
-### Some Ansible variables
+### Configure local parameters
 
 Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by specifiying the hostname or IP address of your server as well as the username you set during the installation.
 
@@ -132,6 +132,8 @@ Now create a certification request for your VPN server and certify it with your 
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
+Note that the files `ca.crt.pem`, `ca.key.pem`, `server.crt.pem` and `server.key.pem` must exactly have these respective names as both the Ansible recipies and `openssl.cnf` use them.
+
 # Finish setup
 
 Push Ansible recipes to the server:
@@ -142,7 +144,7 @@ Push Ansible recipes to the server:
 
 ## Authorizing a new client
 
-### Step 1: key and certificate signing request creation on the client
+### Step 1 (client machine): key and certificate signing request creation
 
 The client that wishes to access the VPN must first generate a certificate signing request (CSR), to be handed over to the VPN administrator.
 
@@ -150,7 +152,7 @@ The client that wishes to access the VPN must first generate a certificate signi
 
 [Install](https://openvpn.net/index.php/open-source/downloads.html) OpenVPN, make sure all components are enabled at install-time. After installation, the system may neet to be rebooted. In addition, the executable ``C:\Program Files\OpenVPN\bin\openvpn-gui.exe`` may need to have explicit full administrator privileges to run properly.
 
-Run a command prompt with administrator privileges. From the search field in the Start menu, type: ``cmd`` and hit ``CTRL`` + ``SHIFT`` + ``ENTER``.
+Run a command prompt with administrator privileges by typing `cmd` in the Start menu search field and hitting ``CTRL`` + ``SHIFT`` + ``ENTER``.
 
 Move to the OpenVPN TLS directory and create a key and CSR:
 
@@ -167,24 +169,24 @@ The CSR can be created this way:
 
 The CSR is then in `client.csr.pem`.
 
-### Step 2: certification of the new client with the CA certificate by the VPN administrator
+### Step 2 (VPN administrator): certification of the new client with the CA certificate
 
 From your local TLS tree (such as `/home/user/sec_comms_admin/tls`), issue the following commands, where `request.csr.pem` is a certification request issued by a client:
 
     export NSCERTTYPE="client" EKU="clientAuth"
     openssl ca -config openssl.cnf -in request.csr.pem -out certified.crt.pem
 
-Make sure you keep a copy of the certificate produced.
+Make sure you keep a copy of the certificate produced, as it will be necessary if revoking the access is needed. By default, a copy of each signed certificated is written by `openssl` in the `certificates` subdirectory.
 
 Hand over the newly signed certificate to the client (file `certified.crt.pem`), as well as the root CA certificate (`ca.crt.pem`).
 
-### Step 3: Finalize OpenVPN configuration on the client machine
+### Step 3 (client machine): Finalize OpenVPN configuration
 
 Use the file `vpn-client/openvpn.conf.example.win32` (from this repository) as a configuration template. Open the file in a text editor. If you run GNU/Linux, rather use the `vpn-client/openvpn.conf.example.unix` sample file.
 
-Put the content of `ca.crt.pem` (provided by the administrator) between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
+Put the content of `ca.crt.pem` between the `<ca>` and `</ca>` tags. Repeat the operation for `certified.crt.pem` (both were provided by the VPN administrator), between the `<cert>` and `</cert>` tags.
 
-Repeat the operation with the file `client.key.pem` generated at step 1 and located in `C:\Program Files\OpenVPN\easy-rsa\keys`, this time between the tags `<key>` and `</key>`.
+Repeat the operation with the file `client.key.pem` generated at step 1 and located in `C:\Program Files\OpenVPN\easy-rsa`, this time between the tags `<key>` and `</key>`.
 
 Be careful not to add or remove any new-line character during the copy-paste operations, or OpenVPN may fail in reading the certificates and key.
 
@@ -192,9 +194,11 @@ Change the value of the `remote` parameter to the address of the VPN server.
 
 Save the file to `C:\Program Files\OpenVPN\config\sec_comms.ovpn`.
 
-Finally, start OpenVPN:
+Start OpenVPN:
 
     Start Menu -> All Programs -> OpenVPN -> OpenVPN GUI
+
+Right-click on the system tray icon that appeared and choose "Connect".
 
 ## Revoking access from a client
 
