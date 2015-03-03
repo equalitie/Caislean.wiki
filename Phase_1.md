@@ -21,8 +21,9 @@
 * SSHD lockdown - cipher and key exchange list audit
 * Logging + local mail setup
 * chkrootkit/lynis/tiger auditing 
-  
-  As is seen fit by the implementer - no one route is recommended. 
+    * using chkrootkit and rkhunter for periodic tests
+    * lynis looks better for one-time tests: can be used to assess the global security of this project
+    * tiger relies on tripwire, which seems more complex to understand and requires manual key creation a boot time: maybe we can include it later
 * Not an exhaustive list, suggestions welcome! 
 
 # VPN access
