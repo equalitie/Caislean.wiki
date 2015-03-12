@@ -19,6 +19,7 @@
 * IDS with Snort or Suricata, using Emerging threats [rules](http://emergingthreats.net/open-source/etopen-ruleset/)
 * automatic updates or apt mail notifications: what about ``apticron``?
 * SSHD lockdown - cipher and key exchange list audit
+    * it does not seem that changing/restricting SSH cipherlist would lead to any significant improvement of security (see [here](https://security.stackexchange.com/questions/39756/secure-configuration-of-ciphers-macs-kex-available-in-ssh))
 * Logging + local mail setup
 * chkrootkit/lynis/tiger auditing 
     * using chkrootkit and rkhunter for periodic tests
