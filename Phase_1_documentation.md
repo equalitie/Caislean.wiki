@@ -109,10 +109,10 @@ Copy the file ``ansible_hosts.example`` to ``ansible_hosts`` and edit it by spec
 Copy ``site.yml.example`` to ``site.yml`` and edit it to specify necessary parameters:
 
 - `admin_email`: your email address, where security notifications and alerts will be sent by the server;
-- `tls\_directory`:  a local (on the machine where you install Ansible, not on the server) directory you will use to manage your TLS certification authority for access management of your VPN server (in this documentation we will use ``/home/user/sec_comms_admin/tls`` as an example);
+- `tls_directory`:  a local (on the machine where you install Ansible, not on the server) directory you will use to manage your TLS certification authority for access management of your VPN server (in this documentation we will use ``/home/user/sec_comms_admin/tls`` as an example);
 - `fqdn`: the full hostname of your server;
-- `monitored\_interface`: the network interface of your server that is connected to the internet and that will be monitored by the Intrusion Detection System (IDS) software Suricata (in the examples above, we used `eth0`);
-- `server\_addresses`: the list of IP addresses and/or blocs assigned to your server, which will notably be used to properly configure Suricata.
+- `monitored_interface`: the network interface of your server that is connected to the internet and that will be monitored by the Intrusion Detection System (IDS) software Suricata (in the examples above, we used `eth0`);
+- `server_addresses`: the list of IP addresses and/or blocs assigned to your server, which will notably be used to properly configure Suricata.
 
 ### TLS certificates creation
 
