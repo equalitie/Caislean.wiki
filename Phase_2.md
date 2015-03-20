@@ -1,11 +1,10 @@
 # Email
 No prescribed approach, but suggested:
 
-* Dovecot
-* Postfix
-* Possibly web interface akin to roundcube? Depends on user's needs.
-
-  If using Roundcube: Roundcube 2fa
+* Dovecot for remote access to emails
+* Postfix to send emails
+* User database and authentifcation using LDAP
+* Possibly web interface akin to roundcube? Depends on user's needs. If using Roundcube: Roundcube 2fa
 
 * Some interface for user admin - iRedMail? Something better preferably
 * spamassassin
