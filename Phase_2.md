@@ -3,12 +3,12 @@ No prescribed approach, but suggested:
 
 * Dovecot
 * Postfix
-* Possibly web interface akin to roundcube? Depends on user's needs. Is Mailpile ready for production? 
+* Possibly web interface akin to roundcube? Depends on user's needs.
 
   If using Roundcube: Roundcube 2fa
 
 * Some interface for user admin - iRedMail? Something better preferably
-* dspam
+* spamassassin
 * opendkim (with documentation about DNS requirements)
 
 # File storage
@@ -18,4 +18,7 @@ No prescribed approach - could be:
 
 # Backup
 * Backupninja + duplicity + GPG + SFTP
+    * data that needs to be fed by user:
+        * PGP key
+        * a place to backup to
 * Backup of any data directories (mysql, mail spools, user accounts, calendar data) 
