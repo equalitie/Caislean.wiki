@@ -19,5 +19,5 @@ No prescribed approach - could be:
 * Backupninja + duplicity + GPG + SFTP
     * data that needs to be fed by user:
         * PGP key
-        * a place to backup to
+        * a host to backup to, with username and private key to connect
 * Backup of any data directories (mysql, mail spools, user accounts, calendar data) 
