@@ -25,4 +25,21 @@ No prescribed approach - could be:
     * data that needs to be fed by user:
         * PGP key
         * a host to backup to, with username and private key to connect
-* Backup of any data directories (mysql, mail spools, user accounts, calendar data) 
+* Backup of any data directories (mysql, mail spools, user accounts, calendar data)
+
+# Documentation
+
+See [documentation page](Phase_2_documentation).
+
+# Time estimation
+
+* Backup system: 12 hours
+* Dovecot + Postfix: 10 hours
+* LDAP: 12 hours
+* SPF + DKIM: 10 hours
+* SpamAssassin: 6 hours
+* Roundcube: 10 hours
+* Owncloud: 16 hours
+* Documentation: 4 hours
+
+Total : 80 hours - by April 17th
