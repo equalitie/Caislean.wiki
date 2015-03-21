@@ -27,6 +27,7 @@ No prescribed approach - could be:
         * PGP key
         * a host to backup to, with username and private key to connect
 * Backup of any data directories (mysql, mail spools, user accounts, calendar data)
+    * daily incremental + weekly full?
 * Some docs
     * duplicity [configuration](https://labs.riseup.net/code/projects/backupninja/wiki/Dup) within backupninja
     * RiseUp [overview](https://labs.riseup.net/code/projects/backupninja) of backupninja
