@@ -19,7 +19,6 @@ No prescribed approach, but suggested:
 # File storage
 No prescribed approach - could be:
 * Owncloud
-* Samba over VPN
 
 # Backup
 * Backupninja + duplicity + GPG + SFTP
