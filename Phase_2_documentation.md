@@ -32,3 +32,11 @@ If, in addition, your server has a public IPv6 address, add this entry:
 # Setting up backup
 
 You need another server where the server can send its backups periodically.
+
+# Managing users
+
+How to grant and revoke access to owncloud and email service by interacting with the LDAP database...
+
+## Adding a user
+
+## Revoking access
