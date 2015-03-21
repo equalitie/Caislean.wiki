@@ -27,6 +27,11 @@ If, in addition, your server has a public IPv6 address, add this entry:
 
 ### SPF DNS entry
 
+Add the following entries to your DNS zone:
+
+    @      IN    TXT   "v=spf1 mx ip4:<server-public-ip> ip6:<server-public-ipv6> -all"
+    @      IN    SPF   "v=spf1 mx ip4:<server-public-ip> ip6:<server-public-ipv6> -all"
+
 ### DKIM DNS entry
 
 # Setting up backup
