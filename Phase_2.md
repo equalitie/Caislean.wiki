@@ -30,6 +30,7 @@ No prescribed approach - could be:
 * Some docs
     * duplicity [configuration](https://labs.riseup.net/code/projects/backupninja/wiki/Dup) within backupninja
     * RiseUp [overview](https://labs.riseup.net/code/projects/backupninja) of backupninja
+    * [explanations and example](http://gosane.fr/?p=603) of using backupninja and duplicity together (French)
 
 # Documentation
 
