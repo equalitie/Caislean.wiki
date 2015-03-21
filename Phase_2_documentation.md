@@ -4,7 +4,31 @@ Setting up email service, file storage and sharing, and backup.
 
 Make sure you have the following:
 
+- the IP address and full hostname of your server;
 - a secure host accessible with SSH and a particular login, where the backup of the main system will be used (example user login for this documentation will be `backup-user`);
 - a PGP key, used to encrypt the backups;
 - the domain name for which your host will be managing emails (for instance,`example.org`);
 - full access to DNS management for this domain
+
+# Setting up the e-mail service
+
+## Register the server as mail exchanger in DNS entries
+
+Add the following DNS entries to your zone:
+
+    mail   IN    A      <server-public-ip>
+    @      IN    MX     10 mail
+
+If, in addition, your server has a public IPv6 address, add this entry:
+
+    mail   IN    AAAA  <server-public-ipv6>
+
+## Anti-spam DNS entries
+
+### SPF DNS entry
+
+### DKIM DNS entry
+
+# Setting up backup
+
+You need another server where the server can send its backups periodically.
