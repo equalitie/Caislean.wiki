@@ -3,9 +3,10 @@ No prescribed approach, but suggested:
 
 * Dovecot for remote access to emails
     * IMAPS, POP3S
-* Postfix to send emails
+* Postfix to relay emails
     * relay mails to local directories
     * restrict mail sending to outside to authenticated users (VPN IP range or explicit login)
+    * document: set the host as MX for the given domain
 * User database and authentifcation using LDAP
 * Possibly web interface akin to roundcube? Depends on user's needs. If using Roundcube: Roundcube 2fa
 
