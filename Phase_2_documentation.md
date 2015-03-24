@@ -20,7 +20,7 @@ Add the following DNS entries to your zone:
     mail   IN    A      <server-public-ip>
     @      IN    MX     10 mail
 
-If, in addition, your server has a public IPv6 address, add this entry:
+If, in addition, if your server has a public IPv6 address, add this entry:
 
     mail   IN    AAAA  <server-public-ipv6>
 
