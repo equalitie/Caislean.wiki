@@ -43,6 +43,8 @@ Create an SSH keypair for user `backup-user` on `backup-server`:
 
     ssh-keygen -t rsa -b 4096 -N "" -f backup.key
 
+SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
+
 # Managing users
 
 How to grant and revoke access to owncloud and email service by interacting with the LDAP database...
