@@ -45,6 +45,8 @@ Create an SSH keypair for user `backup-user` on `backup-server`:
 
 SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
 
+The SSH public key fingerprints of the backup server should also be known by the main server.
+
 # Managing users
 
 How to grant and revoke access to owncloud and email service by interacting with the LDAP database...
