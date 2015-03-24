@@ -37,7 +37,11 @@ Add the following entries to your DNS zone:
 
 # Setting up backup
 
-You need another server where the server can send its backups periodically.
+You need another server (named `backup-server` for the example) where the server can send its backups periodically.
+
+Create an SSH keypair for user `backup-user` on `backup-server`:
+
+    ssh-keygen -t rsa -b 4096 -N "" -f backup.key
 
 # Managing users
 
