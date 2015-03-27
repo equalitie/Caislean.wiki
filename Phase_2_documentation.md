@@ -56,8 +56,6 @@ Add the public key (stored locally in `backup.key.ssh.pub`) to the file `/home/b
 
     command="/usr/lib/openssh/sftp-server",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-rsa ....
 
-SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
-
 ## Collect the backup server's SSH public keys
 
 On the backup server, display all the actual public keys with:
@@ -71,7 +69,7 @@ Each line corresponds to one public key. In the following parapgraph, we see how
 Edit `site.yml` and configure the following settings:
 
 - `backup_security_directory`: the equivalent of `tls_directory` but this time it is a local directory where files related to the backup system will be stored (we use `/home/user/sec_comms_admin/backup_security/` for the example);
-- `backup_pgp_key_id`: the long ID (format `0x1234567890ABCDEF`) of the PGP key used to encrypt and sign the backups;
+- `backup_pgp_key_id`: the long ID (format `0x1234567890ABCDEF`) of the PGP key used to encrypt and sign the backups - make sure you enclose it between quotes;
 - `backup_ppg_passphrase`: the PGP key passphrase;
 - `backup_remote_ip`: the IP address of the backup server;
 - `backup_remote_ssh_port`: the SSH port of the backup server;
