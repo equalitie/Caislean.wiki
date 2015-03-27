@@ -6,8 +6,6 @@ Make sure you have the following:
 
 - the IP address and full hostname of your server;
 - a secure host accessible with SSH and a particular login, where the backup of the main system will be used (example user login for this documentation will be `backup-user`);
-- a SSH keypair to access that host with the given login;
-- a PGP key, used to encrypt the backups;
 - the domain name for which your host will be managing emails (for instance,`example.org`);
 - full access to DNS management for this domain
 
@@ -35,9 +33,17 @@ Add the following entries to your DNS zone:
 
 ### DKIM DNS entry
 
-# Setting up backup
+# Setting up backups
 
-You need another server (named `backup-server` for the example) where the server can send its backups to.
+## Create a PGP key pair for encrypting backups
+
+A dedicated PGP keypair is necessary to secure the backups. Create, on your local machine, a new key pair. For the example, we suppose the lond ID (16 last digits of the fingerprint) of this new key is `0x1234567890ABCDEF`.
+
+Move to a directory dedicated to managing files related to the backup management, for instance `/home/user/sec_comms_admin/backup_security/`, and export both the public and private key to the same file `backup.key.pgp`:
+
+    umask 077
+    gpg -a --export 0x1234567890ABCDEF >backup.key.pgp
+    gpg -a --export-secret-keys 0x1234567890ABCDEF >>backup.key.pgp
 
 ## Allow access from main server on the backup server
 
