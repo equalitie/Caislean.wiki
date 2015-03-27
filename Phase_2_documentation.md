@@ -54,7 +54,7 @@ On your local machine (where Ansible runs), move into your backup management dir
 
 Add the public key (stored locally in `backup.key.ssh.pub`) to the file `/home/backup-user/.ssh/authorized_keys` on the backup server, with the following syntax:
 
-    command="..FIXME.." ssh-rsa ....
+    command="/usr/lib/openssh/sftp-server",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-rsa ....
 
 SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
 
