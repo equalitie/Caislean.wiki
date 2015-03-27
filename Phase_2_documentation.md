@@ -37,15 +37,24 @@ Add the following entries to your DNS zone:
 
 # Setting up backup
 
-You need another server (named `backup-server` for the example) where the server can send its backups periodically.
+You need another server (named `backup-server` for the example) where the server can send its backups to.
 
-Create an SSH keypair for user `backup-user` on `backup-server`:
+## Allow access from main server on the backup server
 
-    ssh-keygen -t rsa -b 4096 -N "" -f backup.key
+On your local machine (where Ansible runs), move into your backup management directory and create an SSH keypair with an empty passphrase:
+
+    cd /home/user/sec_comms_admin/backup_security/
+    ssh-keygen -t rsa -b 4096 -N "" -f backup.key.ssh
+
+Add the public key (stored locally in `backup.key.ssh.pub`) to the file `/home/backup-user/.ssh/authorized_keys` on the backup server, with the following syntax:
+
+    command="..FIXME.." ssh-rsa ....
 
 SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
 
-The SSH public key fingerprints of the backup server should also be known by the main server.
+## Make the main server trust the backup server
+
+The main server must know the SSH public keys of the backup server.
 
 # Managing users
 
