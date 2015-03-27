@@ -52,9 +52,30 @@ Add the public key (stored locally in `backup.key.ssh.pub`) to the file `/home/b
 
 SFTP-only with chroot [howto](http://passingcuriosity.com/2014/openssh-restrict-to-sftp-chroot/).
 
-## Make the main server trust the backup server
+## Collect the backup server's SSH public keys
 
-The main server must know the SSH public keys of the backup server.
+On the backup server, display all the actual public keys with:
+
+    cat /etc/ssh/ssh_host_*_key.pub | cut -d" " -f1,2
+
+Each line corresponds to one public key. In the following parapgraph, we see how to configure the Ansible installation with these keys.
+
+## Configure local setting for the backup system
+
+Edit `site.yml` and configure the following settings:
+
+- `backup_security_directory`: the equivalent of `tls_directory` but this time it is a local directory where files related to the backup system will be stored (we use `/home/user/sec_comms_admin/backup_security/` for the example);
+- `backup_pgp_key_id`: the long ID (format `0x1234567890ABCDEF`) of the PGP key used to encrypt and sign the backups;
+- `backup_ppg_passphrase`: the PGP key passphrase;
+- `backup_remote_ip`: the IP address of the backup server;
+- `backup_remote_login`: the remote login on the backup server to use when sending the backups (we use `backup-user` here as an example);
+- `backup_remote_dir`: where to store the backups on the remote server (it must have read and write access by `backup-user`);
+- `backup_remote_ssh_keys`: the list of the backup server's SSH public keys, one per line, using the following syntax:
+
+        backup_remote_ssh_keys:
+          - ssh-rsa AAAAB3NzaC1y....
+          - ssh-dss AAAAB3NzaC1kc...
+          - ecdsa-sha2-nistp256 AAAAE2Vj...
 
 # Managing users
 
