@@ -68,6 +68,7 @@ Edit `site.yml` and configure the following settings:
 - `backup_pgp_key_id`: the long ID (format `0x1234567890ABCDEF`) of the PGP key used to encrypt and sign the backups;
 - `backup_ppg_passphrase`: the PGP key passphrase;
 - `backup_remote_ip`: the IP address of the backup server;
+- `backup_remote_ssh_port`: the SSH port of the backup server;
 - `backup_remote_login`: the remote login on the backup server to use when sending the backups (we use `backup-user` here as an example);
 - `backup_remote_dir`: where to store the backups on the remote server (it must have read and write access by `backup-user`);
 - `backup_remote_ssh_keys`: the list of the backup server's SSH public keys, one per line, using the following syntax:
