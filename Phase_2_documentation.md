@@ -37,7 +37,7 @@ Add the following entries to your DNS zone:
 
 ## Create a PGP key pair for encrypting backups
 
-A dedicated PGP keypair is necessary to secure the backups. Create, on your local machine, a new key pair. For the example, we suppose the lond ID (16 last digits of the fingerprint) of this new key is `0x1234567890ABCDEF`.
+A dedicated PGP keypair is necessary to secure the backups. Create, on your local machine, a new key pair. For the example, we suppose the long ID (16 last digits of the fingerprint) of this new key is `0x1234567890ABCDEF`.
 
 Move to a directory dedicated to managing files related to the backup management, for instance `/home/user/sec_comms_admin/backup_security/`, and export both the public and private key to the same file `backup.key.pgp`:
 
