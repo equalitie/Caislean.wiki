@@ -56,6 +56,20 @@ Add the public key (stored locally in `backup.key.ssh.pub`) to the file `/home/b
 
     command="/usr/lib/openssh/sftp-server",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-rsa ....
 
+We don't want to allow the user from changing this file or putting custom `.bashrc` or `.profile` files that could execute arbitrary commands. We only want the user to be able to upload and download their files. Hence, we need to restrict the permissions. Issue the following commands as `root`:
+
+    chown -R root:backup-user /home/backup-user
+    chmod 0750 /home/backup-user/.ssh /home/backup-user
+    chmod 0640 /home/backup-user/.ssh/authorized_keys
+    rm -f /home/backup-user/.bash* /home/backup-user/.profile
+    
+Finally, create a subdirectory where the user has full read and write access to put the files:
+
+    mkdir /home/backup-user/backup
+    chown backup-user:backup-user /home/backup-user/backup
+
+`/home/backup-user/backup` is the directory that will be specified in the Ansible configuration (see below).
+
 ## Collect the backup server's SSH public keys
 
 On the backup server, display all the actual public keys with:
