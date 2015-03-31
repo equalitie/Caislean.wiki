@@ -138,7 +138,11 @@ Now create a certification request for your VPN server and certify it with your 
     openssl ca -config openssl.cnf -in server.csr.pem -out server.crt.pem
     rm -f server.csr.pem
 
-Note that the files `ca.crt.pem`, `ca.key.pem`, `server.crt.pem` and `server.key.pem` must exactly have these respective names as both the Ansible recipies and `openssl.cnf` use them.
+Finally, create Diffie-Hellmann parameters file:
+
+    openssl dhparam -out dhparam.pem 2048
+
+Note that the files `ca.crt.pem`, `ca.key.pem`, `server.crt.pem`, `server.key.pem` and `dhparam.pem` must exactly have these respective names as both the Ansible recipies and `openssl.cnf` use them.
 
 # Finish setup
 
