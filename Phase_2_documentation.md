@@ -98,7 +98,13 @@ Edit `site.yml` and configure the following settings:
 
 # Managing users
 
-How to grant and revoke access to owncloud and email service by interacting with the LDAP database...
+How to grant and revoke access to owncloud and email service by interacting with the LDAP database.
+
+## Administrator account configuration
+
+You need to setup an administrator password for the LDAP management.
+
+In `site.yml`, set `ldap_admin_pass` to the value of this password.
 
 ## Adding a user
 
