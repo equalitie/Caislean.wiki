@@ -108,4 +108,11 @@ In `site.yml`, set `ldap_admin_pass` to the value of this password.
 
 ## Adding a user
 
+Here are the attributes to set:
+
+- `mail`: the actual email address of the user
+- `mailbox`: local user ID to deliver the mail to
+- `maildrop`: other email address where to forward the mail to
+- `userPassword`: user's password (use `slappasswd` to set)
+
 ## Revoking access
