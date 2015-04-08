@@ -121,9 +121,8 @@ A sample LDIF file:
 
     dn: cn=LDAP Test User, ou=mail, dc=example, dc=org
     cn: LDAP Test User
-    sn: Test
-    objectclass: top
-    objectclass: inetOrgPerson
+    objectclass: organizationalRole
+    objectclass: simpleSecurityObject
     objectclass: mailAccount
     mail: test@example.org
     mailbox: test
