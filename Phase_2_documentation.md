@@ -126,6 +126,8 @@ A sample LDIF file:
     objectclass: mailAccount
     mail: test@example.org
     mailbox: test
+    userPassword: me/zBt3bbCkE6iCqIiVbCL5aokm+EnOr
 
+The encrypted password is generated using the `slappasswd` command.
 
 ## Revoking access
