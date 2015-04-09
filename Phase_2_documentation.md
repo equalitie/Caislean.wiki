@@ -115,7 +115,7 @@ Here are the attributes to set:
 - `mail`: the actual email address of the user
 - `mailbox`: local user ID to deliver the mail to
 - `maildrop`: other email address where to forward the mail to
-- `userPassword`: user's password (use `slappasswd` to set)
+- `userPassword`: user's password (use `ldappasswd` to set, see below)
 
 A sample LDIF file:
 
@@ -126,8 +126,12 @@ A sample LDIF file:
     objectclass: mailAccount
     mail: test@example.org
     mailbox: test
-    userPassword: me/zBt3bbCkE6iCqIiVbCL5aokm+EnOr
+    userPassword: 
 
-The encrypted password is generated using the `slappasswd` command.
+The user's password can be set using the following command:
+
+    ldappasswd -W -S -D cn=admin,dc=example,dc=org "cn=LDAP Test User,ou=mail,dc=example,dc=org"
+
+You will be prompted to enter twice the new user's password and then to enter your administrator password.
 
 ## Revoking access
