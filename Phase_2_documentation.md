@@ -125,7 +125,7 @@ A sample LDIF file:
     objectclass: simpleSecurityObject
     objectclass: mailAccount
     mail: test@example.org
-    mailbox: test
+    mailbox: test/
     userPassword: 
 
 The user's password can be set using the following command:
