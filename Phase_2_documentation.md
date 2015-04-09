@@ -136,3 +136,7 @@ You will be prompted to enter twice the new user's password and then to enter yo
 The new user's login will be their full email address (`test@example.org`).
 
 ## Revoking access
+
+To delete a user's account, simply remove their LDAP coresponding entry:
+
+    ldapdelete -W -D cn=admin,dc=example,dc=org "cn=LDAP Test User,ou=mail,dc=example,dc=org"
