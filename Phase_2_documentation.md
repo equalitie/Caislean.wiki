@@ -42,6 +42,10 @@ Move to that directory and create an RSA keypair (use exactly `dkim.priv` and `d
     openssl genrsa -out dkim.priv 4096
     openssl rsa -in dkim.priv -out dkim.pub -pubout
 
+The file `dkim.pub` contains the DKIM RSA public key for your domain. It will appear in a `TXT` DNS record as a one-line string. Obtain this one-line string from `dkim.pub` like this:
+
+    tail -n +2 dkim.pub | head -n -1 | tr -d '\n'
+
 # Setting up backups
 
 ## Create a PGP key pair for encrypting backups
