@@ -48,7 +48,7 @@ The file `dkim.pub` contains the DKIM RSA public key for your domain. It will ap
 
 Finally, add the following DNS entry to your domain, replacing `...` by the result of the previous command:
 
-dkim1._domainkey  IN    TXT  "v=DKIM1; k=rsa; p=..."
+    dkim1._domainkey  IN    TXT  "v=DKIM1; k=rsa; p=..."
 
 # Setting up backups
 
