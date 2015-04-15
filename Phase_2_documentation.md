@@ -22,7 +22,7 @@ If, in addition, if your server has a public IPv6 address, add this entry:
 
     mail   IN    AAAA  <server-public-ipv6>
 
-## Anti-spam DNS entries
+## Anti-spam SPF and DKIM setup
 
 ### SPF DNS entry
 
@@ -31,7 +31,16 @@ Add the following entries to your DNS zone:
     @      IN    TXT   "v=spf1 mx ip4:<server-public-ip> ip6:<server-public-ipv6> -all"
     @      IN    SPF   "v=spf1 mx ip4:<server-public-ip> ip6:<server-public-ipv6> -all"
 
-### DKIM DNS entry
+### DKIM setup
+
+Configure `dkim_directory` the setting in `site.yml` with a local path you will use to manage your DKIM keys. For the example we will use `/home/user/sec_comms_admin/dkim`.
+
+Move to that directory and create an RSA keypair (use exactly `dkim.priv` and `dkim.pub` as filenames):
+
+    cd /home/user/sec_comms_admin/dkim
+    umask 077
+    openssl genrsa -out dkim.priv 4096
+    openssl rsa -in dkim.priv -out dkim.pub -pubout
 
 # Setting up backups
 
