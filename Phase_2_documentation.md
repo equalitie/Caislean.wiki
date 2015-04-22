@@ -163,3 +163,5 @@ To delete a user's account, simply remove their LDAP coresponding entry:
 ## MySQL root password
 
 Owncloud uses MySQL to store its data. MySQL will be initialized by the Ansible recipe, with a root password that you need to specify in `site.yml`, with the parameter `mysql_root_password`.
+
+## Owncloud setup
