@@ -157,3 +157,9 @@ The new user's login will be their full email address (`test@example.org`).
 To delete a user's account, simply remove their LDAP coresponding entry:
 
     ldapdelete -W -D cn=admin,dc=example,dc=org "cn=LDAP Test User,ou=mail,dc=example,dc=org"
+
+# Configuring Owncloud
+
+## MySQL root password
+
+Owncloud uses MySQL to store its data. MySQL will be initialized by the Ansible recipe, with a root password that you need to specify in `site.yml`, with the parameter `mysql_root_password`.
