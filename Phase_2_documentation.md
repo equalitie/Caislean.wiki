@@ -190,3 +190,4 @@ Click on your login in the upper-right corner and select _Admin_ and scroll down
 - use `localhost` for server and 389 for port;
 - leave User DN and password empty;
 - set _Base DN_ to `ou=mail, dc=example, dc=org` (replace `dc=example, dc=org` by what corresponds to your actual domain name)
+- in the User filter tab, enter `objectClass=mailAccount` as raw filter
