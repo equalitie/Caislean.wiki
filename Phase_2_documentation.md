@@ -193,3 +193,4 @@ Click on your login in the upper-right corner and select _Admin_ and scroll down
 - in the User filter tab, enter `objectClass=mailAccount` as raw filter
 - in the Login filter tab, enter `mail=%uid` as raw filter
 - in the Group filter tab, enter `objectClass=mailAccount` as raw filter
+- select the Advanced tab, scroll down and click on the Save button
