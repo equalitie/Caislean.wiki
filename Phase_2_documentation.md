@@ -183,4 +183,10 @@ This will display the Owncloud initial configuration page. Configure the require
 
 ### Connection to the LDAP directory
 
-Log into Owncloud using your new administrator account. Use the button in the upper-left corner and select the _Apps_ screen. Go the tne _Not enabled_ tab and enable the _LDAP user and group backend_ application.
+Log into Owncloud using your new administrator account. Use the button in the upper-left corner and select the _Apps_ screen. Go the the _Not enabled_ tab and enable the _LDAP user and group backend_ application with the _Enable_ button.
+
+Click on your login in the upper-right corner and select _Admin_ and scroll down to the LDAP configuration. Configure the application as follows:
+
+- use `localhost` for server and 389 for port;
+- leave User DN and password empty;
+- set _Base DN_ to `ou=mail, dc=example, dc=org` (replace `dc=example, dc=org` by what corresponds to your actual domain name)
