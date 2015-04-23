@@ -191,3 +191,5 @@ Click on your login in the upper-right corner and select _Admin_ and scroll down
 - leave User DN and password empty;
 - set _Base DN_ to `ou=mail, dc=example, dc=org` (replace `dc=example, dc=org` by what corresponds to your actual domain name)
 - in the User filter tab, enter `objectClass=mailAccount` as raw filter
+- in the Login filter tab, enter `mail=%uid` as raw filter
+- in the Group filter tab, enter `objectClass=mailAccount` as raw filter
