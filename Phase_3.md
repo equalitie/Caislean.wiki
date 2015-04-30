@@ -10,3 +10,7 @@ No prescribed approach - must support CalDAV and CardDAV.
     * required enabling Calendar 8.0 and Contacts 8.0 applications in the « PIM » category
 * Baikal
     * no significant feature that Owncloud doesn't do identified
+
+# Documentation
+
+See [dedicate page](Phase_3_documentation).
