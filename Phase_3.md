@@ -13,4 +13,4 @@ No prescribed approach - must support CalDAV and CardDAV.
 
 # Documentation
 
-See [dedicate page](Phase_3_documentation).
+See [dedicated page](Phase_3_documentation).
