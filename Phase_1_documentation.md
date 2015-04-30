@@ -148,7 +148,7 @@ Note that the files `ca.crt.pem`, `ca.key.pem`, `server.crt.pem`, `server.key.pe
 
 Ensure Python is installed on the remote server: 
 
-    ssh root@server "apt-get install -y python"
+    ssh root@server "apt-get install -y python python-apt"
 
 Push Ansible recipes to the server:
 
