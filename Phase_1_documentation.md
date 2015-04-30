@@ -146,6 +146,10 @@ Note that the files `ca.crt.pem`, `ca.key.pem`, `server.crt.pem`, `server.key.pe
 
 # Finish setup
 
+Ensure Python is installed on the remote server: 
+
+    ssh root@server "apt-get install -y python"
+
 Push Ansible recipes to the server:
 
     ansible-playbook -i ansible_hosts site.yml
