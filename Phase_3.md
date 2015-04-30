@@ -3,7 +3,7 @@ No prescribed approach - must support CalDAV and CardDAV.
 
 * Owncloud
     * allows users to manage their own calendar and contacts
-    * allows import of calendar data within the same Owncloud instance
+    * allows import of calendar data within the same Owncloud instance, with other users
     * allows import and export of contacts
     * allows export of calendar
     * CardDAV and CalDAV supported
