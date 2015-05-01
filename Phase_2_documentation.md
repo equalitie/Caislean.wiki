@@ -9,6 +9,8 @@ Make sure you have the following:
 - the domain name for which your host will be managing emails (for instance,`example.org`);
 - full access to DNS management for this domain
 
+The machine from which you are running Ansible should have the `python-netaddr` package (or equivalent) installed. 
+
 # Setting up the e-mail service
 
 ## Register the server as mail exchanger in DNS entries
