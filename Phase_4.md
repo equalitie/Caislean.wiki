@@ -4,7 +4,7 @@ Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Compariso
 
 * Prosody
     * exists as a Debian package
-    * can [authenticate](https://prosody.im/doc/authentication) against LDAP (several possibilities: integrated Cyrus SASL support, add-on modules for dovecot or direct LDAP auth, ...)
+    * can [authenticate](https://prosody.im/doc/authentication) against LDAP (several possibilities: [integrated Cyrus SASL](http://blogs.mafia-server.net/nur-bahnhof/2013/12/prosody-authentification-ldapactivedirectory/) support, add-on modules for dovecot or direct LDAP auth, ...)
     * written in Lua
 * Openfire (easy configuration/admin)
     * does not exist as a Debian package
