@@ -9,5 +9,6 @@ Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Compariso
     * can authenticate against LDAP (several possibilities: integrated Cyrus SASL support, add-on modules for dovecot or direct LDAP auth, ...)
 * Openfire (easy configuration/admin)
     * does not exist as a Debian package
+    * requires Java
 * Conferencing software like Jitmeet if feasible 
 
