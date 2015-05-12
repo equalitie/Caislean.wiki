@@ -1,12 +1,10 @@
 # XMPP
 
-No prescribed approach
-
 Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Comparison_of_XMPP_server_software). Security of setup can be estimated with [xmpp.net](https://xmpp.net/).
 
 * Prosody
     * exists as a Debian package
-    * can authenticate against LDAP (several possibilities: integrated Cyrus SASL support, add-on modules for dovecot or direct LDAP auth, ...)
+    * can [authenticate](https://prosody.im/doc/authentication) against LDAP (several possibilities: integrated Cyrus SASL support, add-on modules for dovecot or direct LDAP auth, ...)
 * Openfire (easy configuration/admin)
     * does not exist as a Debian package
     * requires Java
