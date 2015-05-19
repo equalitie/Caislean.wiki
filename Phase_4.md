@@ -1,6 +1,6 @@
 # XMPP
 
-Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Comparison_of_XMPP_server_software). Security of setup can be estimated with [xmpp.net](https://xmpp.net/).
+Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Comparison_of_XMPP_server_software). Security of setup can be estimated with [xmpp.net](https://xmpp.net/). Associated DNS configuration is documented [here](https://prosody.im/doc/dns).
 
 * Prosody
     * exists as a Debian package
