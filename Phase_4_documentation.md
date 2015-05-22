@@ -9,7 +9,7 @@ These settings will allow clients and servers to find your server for all accoun
 
 The Prosody documentation provides extensive [explanations](https://prosody.im/doc/dns) on the DNS configuration.
 
-# Accepting your server's TLS certificate
+# Accepting your server's TLS certificate on clients
 
 In order to avoind repeated warnings or even clients refusing to connect due to your TLS certificate not being trusted, users will need to make sure your CA certificate is trusted by their XMPP client.
 
