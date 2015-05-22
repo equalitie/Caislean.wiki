@@ -14,3 +14,6 @@ Wikipedia has a great [comparative list](https://en.wikipedia.org/wiki/Compariso
     * requires Java
 * Conferencing software like Jitmeet if feasible 
 
+# Documentation
+
+See [dedicated page](Phase_4_documentation).
