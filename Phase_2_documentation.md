@@ -149,6 +149,10 @@ Add the user into the database with the following command (you will be prompted 
 
     ldapadd -W -D cn=admin,dc=example,dc=org -f newuser.ldif
 
+If the user has successfully been added, you can delete the LDIF file:
+
+    rm newuser.ldif
+
 The user's password can be set using the following command:
 
     ldappasswd -W -S -D cn=admin,dc=example,dc=org "cn=LDAP Test User,ou=mail,dc=example,dc=org"
