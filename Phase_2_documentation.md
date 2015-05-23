@@ -134,7 +134,7 @@ Here are the attributes to set:
 - `mailbox`: local user ID to deliver the mail to
 - `userPassword`: user's password (use `ldappasswd` to set, see below)
 
-A sample LDIF file:
+Create a LDIF file on your server, called for instance `newuser.ldif`, with the following content:
 
     dn: cn=LDAP Test User, ou=mail, dc=example, dc=org
     cn: LDAP Test User
@@ -144,6 +144,10 @@ A sample LDIF file:
     mail: test@example.org
     mailbox: test/
     userPassword: 
+
+Add the user into the database with the following command (you will be prompted for the LDAP admin password):
+
+    ldapadd -W -D cn=admin,dc=example,dc=org -f newuser.ldif
 
 The user's password can be set using the following command:
 
