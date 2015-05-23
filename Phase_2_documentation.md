@@ -130,7 +130,6 @@ In `site.yml`, set `ldap_admin_pass` to the value of this password.
 Here are the attributes to set:
 
 - `cn`: user's common name
-- `sn`: user's surname
 - `mail`: the actual email address of the user
 - `mailbox`: local user ID to deliver the mail to
 - `userPassword`: user's password (use `ldappasswd` to set, see below)
