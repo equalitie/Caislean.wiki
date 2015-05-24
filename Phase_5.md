@@ -5,8 +5,7 @@
 * php-fpm with per-site user/restrictions
     * should we have one distinct running instance of php-fpm for each PHP-requiring service (e.g. one for owncloud, one for roundcube, etc.) ?
 * Extremely restricted PHP installation
+    * review php.ini?
 * MariaDB installation with per-site users 
     * MySQL already installed, as required by owncloud
-* Wordpress auto-deployment :(
-  
-  This could be a complex topic, open to further discussion, explanation. 
+* Wordpress auto-deployment (this could be a complex topic, open to further discussion, explanation)
