@@ -1,10 +1,12 @@
 # Web hosting
-* Lighttpd OR nginx OR apache
-  
-  Server-appropriate security measures, removal of any information leaking headers.
+
+* Lighttpd OR nginx OR apache (with server-appropriate security measures, removal of any information leaking headers)
+    * done, as required for roundcube and others
 * php-fpm with per-site user/restrictions
+    * should we have one distinct running instance of php-fpm for each PHP-requiring service (e.g. one for owncloud, one for roundcube, etc.) ?
 * Extremely restricted PHP installation
 * MariaDB installation with per-site users 
+    * MySQL already installed, as required by owncloud
 * Wordpress auto-deployment :(
   
   This could be a complex topic, open to further discussion, explanation. 
