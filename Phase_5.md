@@ -10,3 +10,7 @@
 * MariaDB installation with per-site users 
     * MySQL already installed, as required by owncloud
 * Wordpress auto-deployment (this could be a complex topic, open to further discussion, explanation)
+
+# Documentation
+
+See [dedicated page](Phase_5_documentation).
