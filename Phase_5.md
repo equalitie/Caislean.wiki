@@ -10,6 +10,7 @@
 * MariaDB installation with per-site users 
     * MySQL already installed, as required by owncloud
 * Wordpress auto-deployment (this could be a complex topic, open to further discussion, explanation)
+    * See [hardening suggestions](https://codex.wordpress.org/Hardening_WordPress)
     * include [LDAP authentication](https://wordpress.org/plugins/simple-ldap-login/installation/) ?
 
 # Documentation
