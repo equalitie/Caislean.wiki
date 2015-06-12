@@ -14,9 +14,19 @@ Wordpress will create its database tables and then let you sign in with the user
 
 # Allowing LDAP users into Wordpress
 
-If you wish to allow the LDAP users to log into Wordpress, you may use the [simple LDAP login](https://wordpress.org/plugins/simple-ldap-login/installation/) plugin.
+If you wish to allow the LDAP users to log into Wordpress, you may use the [wpDirAuth](https://wordpress.org/plugins/wpdirauth/) plugin:
 
-Install it from the Wordpress administration interface, from the Plugins menu.
+- move into the Plugin section and click "Add new"
+- search for _wpDirAuth_ and click "Install now"
+- once the plugin is installed, go to the "Directory Auth." submenu in the Settings menu
+- configure the plugin as follows:
+    - select "Yes" to "Enable Directory Authentication"
+    - input `localhost` in "Directory Servers"
+    - write `mail` in "Account Filter"
+    - write `ou=mail,dc=example,dc=org` (change this according to your domain name) in "Base DN"
+    - customize or blank Institution Name, Login Screen Message and Password Change Message
+
+Users can now login using their email address and usual password. They will have the "Subscriber" role by default upon their first login. You can change this once they have logged in once.
 
 # Keeping Wordpress up-to-date
 
