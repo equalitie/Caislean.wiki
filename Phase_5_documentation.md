@@ -12,6 +12,12 @@ Fill this information and click the "Install Wordpress" button.
 
 Wordpress will create its database tables and then let you sign in with the username and password you just entered.
 
+# Allowing LDAP users into Wordpress
+
+If you wish to allow the LDAP users to log into Wordpress, you may use the [simple LDAP login](https://wordpress.org/plugins/simple-ldap-login/installation/) plugin.
+
+Install it from the Wordpress administration interface, from the Plugins menu.
+
 # Keeping Wordpress up-to-date
 
 Keeping Wordpress up-to-date is crucial for your server's security. Wordpress and its plugins can be updated directly from the web administration interface. Make sure you periodcally check that your installation is up-to-date.
