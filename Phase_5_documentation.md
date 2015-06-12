@@ -1,4 +1,4 @@
-# Setting up wordpress
+# Setting up Wordpress
 
 Assuming that your server is at `caislean.example.org`, connect to the following URL with your web browser after having push the relevant Wordpress Ansible recipes: https://caislean.example.org/wordpress/. Make sure you are using `https` and not `http`, as the information that you will input contains a login and a password.
 
@@ -11,3 +11,7 @@ You will be prompted for:
 Fill this information and click the "Install Wordpress" button.
 
 Wordpress will create its database tables and then let you sign in with the username and password you just entered.
+
+# Keeping Wordpress up-to-date
+
+Keeping Wordpress up-to-date is crucial for your server's security. Wordpress and its plugins can be updated directly from the web administration interface. Make sure you periodcally check that your installation is up-to-date.
