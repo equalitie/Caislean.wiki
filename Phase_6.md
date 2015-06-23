@@ -5,6 +5,6 @@ Allow VPN users to have their storage space, share files, etc.
 Some documentation:
 
 - [On OpenVPN website](https://openvpn.net/index.php/open-source/documentation/howto.html#samba)
-- [Piece of config](https://ubuntuforums.org/showthread.php?t=1737493) to make it work with OpenVPN
+- [Piece of config](https://ubuntuforums.org/showthread.php?t=1737493) to make Samba work with OpenVPN
 - [Samba and LDAP](https://help.ubuntu.com/lts/serverguide/samba-ldap.html) on Ubuntu
-- [Samba & LDAP](https://wiki.samba.org/index.php/Samba_&_LDAP) and Samba wiki
+- [Samba & LDAP](https://wiki.samba.org/index.php/Samba_&_LDAP) on Samba wiki
