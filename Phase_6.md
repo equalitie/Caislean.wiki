@@ -8,3 +8,4 @@ Some documentation:
 - [Piece of config](https://ubuntuforums.org/showthread.php?t=1737493) to make Samba work with OpenVPN
 - [Samba and LDAP](https://help.ubuntu.com/lts/serverguide/samba-ldap.html) on Ubuntu
 - [Samba & LDAP](https://wiki.samba.org/index.php/Samba_&_LDAP) on Samba wiki
+- [Another](http://aput.net/~jheiss/samba/ldap.shtml) well-explained tutorial
