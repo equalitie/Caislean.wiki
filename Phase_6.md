@@ -10,3 +10,5 @@ Some documentation:
 - [Samba & LDAP](https://wiki.samba.org/index.php/Samba_&_LDAP) on Samba wiki
 - [Another](http://aput.net/~jheiss/samba/ldap.shtml) well-explained tutorial
 - [Full howto](http://download.gna.org/smbldap-tools/docs/samba-ldap-howto/)
+
+[Web-based management tools](https://wiki.samba.org/index.php/Account_Management_Tools) exist as well.
