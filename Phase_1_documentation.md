@@ -229,4 +229,4 @@ Generate a new CRL:
 
 Move back to the `sec_comms` repository tree and use Ansible to update the CRL:
 
-    ansible-playbook -i ansible_hosts site.yml
+    ansible-playbook --ask-become-pass -i ansible_hosts site.yml
