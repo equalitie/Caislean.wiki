@@ -12,3 +12,5 @@ Some documentation:
 - [Full howto](http://download.gna.org/smbldap-tools/docs/samba-ldap-howto/)
 
 [Web-based management tools](https://wiki.samba.org/index.php/Account_Management_Tools) exist as well.
+
+[OpenVPN and OpenLDAP](https://www.howtoforge.com/setting-up-an-openvpn-server-with-authentication-against-openldap-on-ubuntu-10.04-lts).
