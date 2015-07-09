@@ -11,6 +11,7 @@ Some documentation:
 - [Another](http://aput.net/~jheiss/samba/ldap.shtml) well-explained tutorial
 - [Full howto](http://download.gna.org/smbldap-tools/docs/samba-ldap-howto/)
 - [Samba LDAP accounts](http://pig.made-it.com/samba-accounts.html)
+- [Roaming profiles with Samba 4](http://www.golinuxhub.com/2012/08/create-roaming-profiles-in-samba4.html)
 
 [Web-based management tools](https://wiki.samba.org/index.php/Account_Management_Tools) exist as well.
 
