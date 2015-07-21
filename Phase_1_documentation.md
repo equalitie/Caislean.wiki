@@ -16,6 +16,7 @@ Requirements:
 - the operating system must be the latest Debian stable
 - the server must have at least 2GB RAM, 500GB hard disk, 100Mbit/s bandwidth
 - remote access to the screen and keyboard with KVM/IP is necessary to setup full-disk encryption at install time
+    - [hack for OVH](http://markus.heberling.net/2014/09/10/install-custom-operating-systems-on-soyoustart-com/) without a KVM/IP
 
 # Initial Debian setup
 
